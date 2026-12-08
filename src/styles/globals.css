@@ -4,112 +4,157 @@
 
 :root {
   --cream: #f5e8d3;
-  --charcoal: #252525;
-  --chili: #d32323;
-  --serrano: #2dce40;
-  --marigold: #ffa500;
+  --paper: #fff8ea;
+  --ink: #1b1510;
+  --green: #2dce40;
+  --orange: #ffa500;
+  --lavender: #a47bc1;
+  --red: #d32323;
 }
 
 body {
-  background: var(--cream);
-  color: var(--charcoal);
+  background: var(--paper);
+  color: var(--ink);
   font-family: Inter, system-ui, sans-serif;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
-a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 5px;
+h1, h2 {
+  font-family: "DIN Condensed", "Arial Narrow", "Arial Black", system-ui, sans-serif;
+  font-weight: 800;
+  line-height: .98;
 }
 
-.wrap {
-  width: min(100% - 2.5rem, 72rem);
-  margin-inline: auto;
-}
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.wrap { width: min(100% - 2rem, 92rem); margin-inline: auto; }
 
-.site-header { border-bottom: 1px solid var(--charcoal); }
-.site-nav, .site-footer {
+.site-header { background: var(--ink); color: var(--cream); }
+.site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 4vw, 2.5rem);
-  padding-block: 1rem;
-  font-weight: 650;
+  gap: clamp(1rem, 4vw, 3rem);
+  min-height: 4.25rem;
+  font-weight: 700;
 }
+.brand-home { margin-right: auto; }
+.brand-home img { width: clamp(5.5rem, 12vw, 9rem); height: auto; }
+.site-nav a:hover { text-decoration: underline; }
 
-.nav-social, .site-footer a { margin-left: auto; }
-.site-nav a:hover, .site-footer a:hover { text-decoration: underline; }
-
-.hero { padding-block: clamp(2rem, 7vw, 6rem); }
-
-.wordmark {
-  background: var(--charcoal);
-  border-radius: .75rem;
-  width: min(100%, 24rem);
-  padding: .75rem 1rem;
-  margin-bottom: 2rem;
+.hero {
+  display: grid;
+  grid-template-columns: minmax(18rem, 36%) minmax(0, 1fr);
+  position: relative;
+  background: #6d391b;
+  color: var(--paper);
 }
-
-h1, h2, h3 {
-  font-family: "DIN Condensed", "Arial Narrow", Impact, sans-serif;
-  font-weight: 800;
-  line-height: .96;
+.hero-copy {
+  align-self: center;
+  position: relative;
+  z-index: 1;
+  padding: clamp(2rem, 4.5vw, 5rem);
+  padding-right: 1rem;
+}
+.hero h1 {
+  font-size: clamp(3rem, 5.5vw, 6.5rem);
+  max-width: 9ch;
   text-transform: uppercase;
+  font-style: italic;
 }
+.hero p { max-width: 26ch; margin: .7rem 0 1.15rem; font-size: clamp(1rem, 1.45vw, 1.3rem); }
+.hero-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-h1 { font-size: clamp(3.25rem, 11vw, 9rem); }
-h2 { font-size: clamp(2.5rem, 6vw, 5rem); }
-h3 { font-size: clamp(3.5rem, 8vw, 6.5rem); }
-
-.hero p, .about-page p {
-  margin-block: 1.25rem;
-  max-width: 34rem;
-  font-size: clamp(1rem, 3vw, 1.25rem);
+.squiggle {
+  display: block;
+  width: 4.5rem;
+  height: .75rem;
+  margin-block: .7rem;
+  overflow: hidden;
+  color: transparent;
+  background: var(--accent, var(--green));
+  mask: url("/images/squiggle.png") center / 100% 100% no-repeat;
 }
+.hero .squiggle, .goods .squiggle { width: 7rem; height: 1.1rem; }
 
 .button {
   display: inline-flex;
   align-items: center;
-  gap: .75rem;
-  background: var(--charcoal);
-  border-radius: 2rem;
+  gap: .55rem;
+  background: var(--ink);
+  border-radius: .8rem;
   color: var(--cream);
-  font-weight: 700;
-  padding: .7rem 1.1rem;
+  font-weight: 750;
+  padding: .6rem .95rem;
 }
+.button:hover { text-decoration: underline; }
+.hero-button { background: var(--paper); color: var(--ink); }
 
-.button:hover { background: #a61919; }
-.button:focus-visible { outline-color: var(--charcoal); }
-
-.sauce-section { padding-bottom: clamp(3rem, 8vw, 6rem); }
-.sauce-grid {
+.home-sections { display: grid; gap: 1rem; padding-block: 1rem; }
+.category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+.category-card {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
+  grid-template-columns: 1.3fr 1fr;
+  background: var(--cream);
+  border-radius: 1rem;
+  overflow: hidden;
 }
+.category-copy { padding: clamp(.85rem, 2vw, 1.6rem); }
+.category-card h2 { font-size: clamp(1.5rem, 2.7vw, 2.7rem); margin-bottom: .4rem; }
+.category-card p { font-size: .94rem; }
+.category-card .product-names { font-weight: 700; font-size: .84rem; }
+#sauces { --accent: var(--red); }
+#vinegars { --accent: var(--orange); }
+#seasonings { --accent: var(--lavender); }
+.category-photo {
+  background-image: url("/images/lineup.jpg");
+  border-radius: 50% 0 0 50%;
+  background-repeat: no-repeat;
+}
+.category-photo.sauces { background-size: auto 245%; background-position: 20% 0; }
+.category-photo.vinegars { background-size: auto 228%; background-position: 70% 100%; }
+.category-photo.seasonings { background-size: auto 250%; background-position: 19% 100%; }
 
-.sauce-card { border-radius: .75rem; padding: clamp(1.25rem, 5vw, 3rem); }
-.verde { background: var(--serrano); }
-.oro { background: var(--marigold); }
-.ingredients { font-size: clamp(1.1rem, 3vw, 1.5rem); font-weight: 750; margin: .35rem 0 1.25rem; }
-.serving { border-top: 1px solid currentColor; margin-top: 1rem; padding-top: 1rem; }
-
-.home-story { background: var(--charcoal); color: var(--cream); }
-.story-inner {
+.goods {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  align-items: end;
-  gap: 1.5rem;
-  padding-block: clamp(2.5rem, 7vw, 5rem);
+  grid-template-columns: 1.12fr 1fr;
+  background: var(--cream);
+  border-radius: 1rem;
+  overflow: hidden;
 }
+.goods img { width: 100%; height: 100%; object-fit: cover; }
+.goods-copy { align-self: center; padding: clamp(1.2rem, 4vw, 4rem); }
+.goods-label { font-size: .9rem; font-weight: 800; text-transform: uppercase; margin-bottom: .65rem; }
+.goods h2 { font-size: clamp(2.5rem, 4.5vw, 5rem); font-style: italic; text-transform: uppercase; }
+.goods-copy p:last-child { max-width: 32ch; }
 
+.follow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  padding: 1.2rem clamp(1rem, 4vw, 3rem);
+  border-radius: 1rem;
+  color: var(--cream);
+  background: var(--ink);
+}
+.follow h2 { font-size: 1.65rem; text-transform: uppercase; font-style: italic; }
+.site-footer { padding: 0 0 1rem; font-size: .85rem; }
 .text-link { display: inline-block; text-decoration: underline; text-underline-offset: .25em; font-weight: 750; }
-.story-inner .text-link { margin-top: 1rem; }
 .about-page { padding-block: clamp(2rem, 7vw, 6rem); }
-.about-page h1 { margin-top: 2rem; max-width: 13ch; }
+.about-page h1 { font-size: clamp(3rem, 8vw, 7rem); margin-top: 2rem; max-width: 13ch; }
+.about-page p { margin-block: 1.25rem; max-width: 34rem; font-size: 1.15rem; }
 
-@media (max-width: 40rem) {
-  .sauce-grid, .story-inner { grid-template-columns: 1fr; }
-  .site-footer { align-items: flex-start; flex-direction: column; gap: .5rem; }
-  .site-footer a { margin-left: 0; }
+@media (max-width: 62rem) {
+  .category-card { grid-template-columns: 1fr; }
+  .category-photo { min-height: 8rem; border-radius: 0; }
+  .category-photo.sauces, .category-photo.vinegars, .category-photo.seasonings { background-size: 180% auto; }
+}
+@media (max-width: 42rem) {
+  .hero, .category-grid, .goods { grid-template-columns: 1fr; }
+  .hero-copy { padding: 2rem 1rem; }
+  .hero h1 { max-width: 12ch; }
+  .category-card { grid-template-columns: 1.3fr 1fr; }
+  .category-photo { border-radius: 50% 0 0 50%; }
+  .category-photo.sauces, .category-photo.vinegars, .category-photo.seasonings { background-size: auto 245%; }
+  .goods img { height: auto; }
 }
