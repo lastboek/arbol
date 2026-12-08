@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+const signupUrl = "https://arbol-foods-wtauhd.subscribepage.io/";
+
 const sauces = [
   {
     id: "verde",
@@ -57,13 +59,20 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <aside className="mt-4 flex flex-col items-start gap-4 rounded-2xl border border-current p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6" aria-labelledby="batch-title">
+            <div>
+              <h3 className="display text-2xl sm:text-3xl" id="batch-title">Want a bottle next time?</h3>
+              <p className="mt-2">Leave your email and we’ll let you know when the next batch is ready and where to get it.</p>
+            </div>
+            <a className="button shrink-0" href={signupUrl}>Keep me posted <span aria-hidden="true">↗</span></a>
+          </aside>
         </section>
 
         <section className="portland" aria-labelledby="portland-title">
           <div className="portland-copy">
             <h2 className="display" id="portland-title">Made in Portland</h2>
             <Squiggle />
-            <p>It started with hot sauce for friends and family.</p>
+            <p>Small-batch hot sauce and pantry staples worth keeping around.</p>
             <Link className="button" href="/about">About Arbol <span aria-hidden="true">→</span></Link>
           </div>
         </section>
@@ -73,7 +82,7 @@ export default function Home() {
           <h2 className="display">Stay in the loop</h2>
           <Squiggle />
           <p>Fresh batches, where to find Arbol in Portland, and a few good things to make for dinner.</p>
-          <a className="button footer-button" href="https://arbol-foods-wtauhd.subscribepage.io/">
+          <a className="button footer-button" href={signupUrl}>
             Keep me posted <span aria-hidden="true">↗</span>
           </a>
         </div>
