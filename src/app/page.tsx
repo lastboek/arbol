@@ -59,20 +59,13 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <aside className="mt-4 flex flex-col items-start gap-4 rounded-2xl border border-current p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6" aria-labelledby="batch-title">
-            <div>
-              <h3 className="display text-2xl sm:text-3xl" id="batch-title">Want a bottle next time?</h3>
-              <p className="mt-2">Leave your email and we’ll let you know when the next batch is ready and where to get it.</p>
-            </div>
-            <a className="button shrink-0" href={signupUrl}>Keep me posted <span aria-hidden="true">↗</span></a>
-          </aside>
         </section>
 
         <section className="portland" aria-labelledby="portland-title">
           <div className="portland-copy">
             <h2 className="display" id="portland-title">Made in Portland</h2>
             <Squiggle />
-            <p>Small-batch hot sauce and pantry staples worth keeping around.</p>
+            <p>Really good things to cook with, eat with, and share.</p>
             <Link className="button" href="/about">About Arbol <span aria-hidden="true">→</span></Link>
           </div>
         </section>
