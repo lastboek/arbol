@@ -23,12 +23,16 @@ const recipes = [
       { grams: "To taste", us: "To taste", name: "fine sea salt, for the eggs and potatoes" },
     ],
     steps: [
-      "Heat the oven to 450°F (230°C). Bring the water, measured salt, and baking soda to a boil. Add the potatoes and simmer until a knife goes in easily but the chunks still hold together, about 8–10 minutes.",
+      "Bring the water, measured salt, and baking soda to a boil. Add the potatoes and simmer until a knife goes in easily but the chunks still hold together, about 8–10 minutes.",
       "Drain well and let the potatoes steam-dry for 2 minutes. Shake them in a bowl with the oil until the edges look shaggy and a thin layer of mashed potato coats the chunks.",
-      "Spread the potatoes out on a rimmed baking sheet. Roast for 20 minutes, flip, then roast another 15–25 minutes until deeply golden and crisp. Taste and salt as needed.",
+      {
+        oven: "Heat the oven to 450°F (230°C). Spread the potatoes out on a rimmed baking sheet. Roast for 20 minutes, flip, then roast another 15–25 minutes until deeply golden and crisp. Taste and salt as needed.",
+        airFryer: "Preheat the air fryer to 400°F (200°C). Cook the potatoes in a loose single layer for about 15–22 minutes, shaking halfway, until deeply golden and crisp. Work in batches if needed. Taste and salt as needed.",
+      },
       "Warm the tortillas in a dry skillet. Beat the eggs with a pinch of salt. Melt the butter over medium-low heat and scramble the eggs, folding them gently until just set.",
       "Fill the tortillas with eggs and potatoes, then spoon Verde over the top right before eating.",
     ],
+    variation: "Good as is, or tuck in some crisp bacon or fully cooked, crumbled breakfast sausage before you add the Verde.",
     technique: "Roast potato technique from J. Kenji López-Alt at Serious Eats",
     source: "https://www.seriouseats.com/the-best-roast-potatoes-ever-recipe",
   },
@@ -48,17 +52,29 @@ const recipes = [
     ],
     steps: [
       "Pat the wings very dry. Mix the baking powder and salt, then toss with the wings until evenly dusted. Set them on a wire rack over a foil-lined rimmed sheet pan, with space between pieces. Refrigerate uncovered for 8–24 hours.",
-      "Heat the oven to 450°F (230°C) with a rack in the upper-middle position. Roast the wings for 20 minutes, flip, then roast another 15–25 minutes until the skin is deeply golden and crisp. Check that the thickest pieces reach at least 165°F (74°C), measuring away from the bone.",
+      {
+        oven: "Heat the oven to 450°F (230°C) with a rack in the upper-middle position. Roast the wings for 20 minutes, flip, then roast another 15–25 minutes until the skin is deeply golden and crisp.",
+        airFryer: "Preheat the air fryer to 400°F (200°C). Cook the wings in a single layer for about 18–24 minutes, flipping halfway, until the skin is deeply golden and crisp. Cook in batches if needed.",
+      },
+      "Check that the thickest pieces reach at least 165°F (74°C), measuring away from the bone. If they need longer, keep cooking and check again before glazing.",
       "Melt the butter over low heat. Take it off the heat and whisk in Oro. Taste and add the honey if you want a slightly sweeter glaze.",
       "Toss the hot wings with the warm glaze in a clean bowl and serve right away.",
     ],
+    variation: null,
     technique: "Oven-crisp wing technique from J. Kenji López-Alt at Serious Eats",
     source: "https://www.seriouseats.com/the-best-buffalo-wings-oven-fried-wings-recipe",
   },
 ] as const;
 
+type CookingMethod = "oven" | "airFryer";
+type RecipeId = (typeof recipes)[number]["id"];
+
 export default function Recipes() {
   const [units, setUnits] = useState<"grams" | "us">("grams");
+  const [methods, setMethods] = useState<Record<RecipeId, CookingMethod>>({
+    "verde-potato-and-egg-tacos": "oven",
+    "oro-glazed-wings": "oven",
+  });
 
   return (
     <>
@@ -94,9 +110,27 @@ export default function Recipes() {
 
             <section aria-labelledby={`${recipe.id}-method`}>
               <h3 id={`${recipe.id}-method`} className="text-xl font-extrabold">Method</h3>
-              <ol className="mt-4 list-decimal space-y-3 pl-5">
-                {recipe.steps.map((step) => <li key={step}>{step}</li>)}
+              <div role="group" aria-label={`Cooking method for ${recipe.title}`} className="my-4 inline-flex gap-1 rounded-xl border border-current p-1">
+                {(["oven", "airFryer"] as const).map((method) => (
+                  <button
+                    key={method}
+                    type="button"
+                    aria-pressed={methods[recipe.id] === method}
+                    onClick={() => setMethods((current) => ({ ...current, [recipe.id]: method }))}
+                    className={`rounded-lg px-3 py-1.5 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${methods[recipe.id] === method ? "bg-[var(--ink)] text-[var(--cream)]" : ""}`}
+                  >
+                    {method === "oven" ? "Oven" : "Air fryer"}
+                  </button>
+                ))}
+              </div>
+              <ol className="list-decimal space-y-3 pl-5">
+                {recipe.steps.map((step) =>
+                  typeof step === "string"
+                    ? <li key={step}>{step}</li>
+                    : <li key={step.oven}>{step[methods[recipe.id]]}</li>,
+                )}
               </ol>
+              {recipe.variation && <p className="mt-5">{recipe.variation}</p>}
               <p className="mt-5 text-sm"><a className="text-link" href={recipe.source}>{recipe.technique}</a></p>
             </section>
           </div>
