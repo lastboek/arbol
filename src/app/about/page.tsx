@@ -1,20 +1,20 @@
-'use client'
- 
-import { useState } from 'react'
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "About | Arbol Foods",
+  description: "The story behind Arbol Foods, an independent food company in Portland, Oregon.",
+};
 
 export default function About() {
-    const [counter, setCounter] = useState(0);
-    function increment() {
-        setCounter(counter + 1);
-    }
-    function decrement() {
-        setCounter(counter - 1);
-    }
-    return (
-        <div>
-            <h1>Counter: {counter}</h1>
-            <button onClick={decrement}>-</button>
-            <button onClick={increment}>+</button>
-        </div>
-    )
+  return (
+    <main className="wrap about-page">
+      <Link className="text-link" href="/">← Arbol Foods</Link>
+      <h1>It started with a hot sauce.</h1>
+      <p>I started making hot sauce for friends and family who kept asking for more. Over time, Arbol became a way to share the kinds of things I always want in my own kitchen: sauces, seasonings, pickles and vinegars that make good food even better.</p>
+      <p>I make things I genuinely love to eat, and I hope you enjoy them as much as I do.</p>
+      <p>Justin Boek, founder</p>
+      <Link className="button" href="/#sauces">Meet the sauces <span aria-hidden="true">→</span></Link>
+    </main>
+  );
 }

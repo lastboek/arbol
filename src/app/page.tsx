@@ -1,54 +1,83 @@
-// import Head from "next/head";
-// import Link from "next/link";
-import { X, Instagram, Mail } from "react-feather";
+import Link from "next/link";
 
-function Subscribe() {
-  return (
-    <form className="mt-8">
-      <input
-        type="email"
-        className="w-48 h-10 px-4 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-        placeholder="Enter your email"
-      />
-      <button type="submit" className="mt-2 px-4 py-2 bg-green-500 text-white hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50" style={{ backgroundColor: '#31D347' }}>
-        Subscribe
-      </button>
-    </form>
-  )
-}
+const sauces = [
+  {
+    id: "verde",
+    name: "Verde",
+    flavor: "Serrano & Lime",
+    description: "Fresh serrano heat and a squeeze of lime.",
+    pairing: "Try it on breakfast burritos, carnitas tacos or grilled chicken.",
+  },
+  {
+    id: "oro",
+    name: "Oro",
+    flavor: "Passionfruit & Habanero",
+    description: "Tart passionfruit with habanero heat that builds.",
+    pairing: "Try it on fried chicken, shrimp tacos or roasted sweet potatoes.",
+  },
+];
 
-function Landing() {
-  return (
-    <div className="flex-1 flex flex-col items-center justify-center">
-      <img src="/images/logo.svg" alt="Logo" className="w-3/4 m-16 mb-4" />
-      <h1 className="text-white text-7xl font-serif font-black text-sm">coming soon</h1>
-     {/* <Subscribe /> */}
-      <footer className="w-full p-4 flex justify-center">
-        <ul className="flex gap-2">
-          <li className="mx-1"><a href="https://www.instagram.com/arbolfoods" target='_blank'><Instagram className="w-6 h-6 text-white" /></a></li>
-        </ul>
-      </footer>
-    </div>
-  )
-}
-
-
-
-
-
-function Second() {
-  return (
-    <div className="flex-1 flex items-center justify-center">
-      
-    </div>
-  )
+function Squiggle({ className = "" }: { className?: string }) {
+  return <span className={`squiggle ${className}`} aria-hidden="true" />;
 }
 
 export default function Home() {
   return (
-    <div className="flex flex-col h-full">
-      <Landing />
-      <Second />
-    </div>
+    <>
+      <header className="site-header">
+        <nav className="site-nav wrap" aria-label="Main navigation">
+          <Link href="/" className="brand-home" aria-label="Arbol Foods home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/logo.svg" alt="Arbol" width="138" height="55" />
+          </Link>
+          <a href="#sauces">The Sauces</a>
+          <Link href="/about">About</Link>
+        </nav>
+      </header>
+      <main className="wrap">
+        <section className="hero" aria-labelledby="hero-title">
+          <div>
+            <h1 className="display" id="hero-title">Good things<br />for good food.</h1>
+            <Squiggle />
+            <p>We make good things to put on food.</p>
+            <a className="button" href="#sauces">Meet the sauces <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+
+        <section className="sauces" id="sauces" aria-labelledby="sauces-title">
+          <h2 className="display" id="sauces-title">The hot sauces</h2>
+          <div className="sauce-grid">
+            {sauces.map((sauce) => (
+              <article className={`sauce-card sauce-card-${sauce.id}`} key={sauce.id}>
+                <h3>{sauce.name}</h3>
+                <p className="sauce-flavor">{sauce.flavor}</p>
+                <Squiggle />
+                <p>{sauce.description}</p>
+                <p className="sauce-pairing">{sauce.pairing}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="portland" aria-labelledby="portland-title">
+          <div className="portland-copy">
+            <h2 className="display" id="portland-title">Made in Portland</h2>
+            <Squiggle />
+            <p>It started with hot sauce for friends and family.</p>
+            <Link className="button" href="/about">About Arbol <span aria-hidden="true">→</span></Link>
+          </div>
+        </section>
+      </main>
+      <footer className="site-footer">
+        <div className="wrap footer-content">
+          <h2 className="display">Stay in the loop</h2>
+          <Squiggle />
+          <p>Recipes, new products and good things from Arbol.</p>
+          <a className="button footer-button" href="https://www.instagram.com/arbolfoods/">
+            Follow @arbolfoods <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </footer>
+    </>
   );
 }
