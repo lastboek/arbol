@@ -72,9 +72,9 @@ export default function Home() {
         <div className="wrap footer-content">
           <h2 className="display">Stay in the loop</h2>
           <Squiggle />
-          <p>Recipes, new products and good things from Arbol.</p>
-          <a className="button footer-button" href="https://www.instagram.com/arbolfoods/">
-            Follow @arbolfoods <span aria-hidden="true">↗</span>
+          <p>Fresh batches, where to find Arbol in Portland, and a few good things to make for dinner.</p>
+          <a className="button footer-button" href="https://arbol-foods-wtauhd.subscribepage.io/">
+            Keep me posted <span aria-hidden="true">↗</span>
           </a>
         </div>
       </footer>
