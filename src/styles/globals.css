@@ -1,3 +1,115 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --cream: #f5e8d3;
+  --charcoal: #252525;
+  --chili: #d32323;
+  --serrano: #2dce40;
+  --marigold: #ffa500;
+}
+
+body {
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+
+.site-header { border-bottom: 1px solid var(--charcoal); }
+.site-nav, .site-footer {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+  padding-block: 1rem;
+  font-weight: 650;
+}
+
+.nav-social, .site-footer a { margin-left: auto; }
+.site-nav a:hover, .site-footer a:hover { text-decoration: underline; }
+
+.hero { padding-block: clamp(2rem, 7vw, 6rem); }
+
+.wordmark {
+  background: var(--charcoal);
+  border-radius: .75rem;
+  width: min(100%, 24rem);
+  padding: .75rem 1rem;
+  margin-bottom: 2rem;
+}
+
+h1, h2, h3 {
+  font-family: "DIN Condensed", "Arial Narrow", Impact, sans-serif;
+  font-weight: 800;
+  line-height: .96;
+  text-transform: uppercase;
+}
+
+h1 { font-size: clamp(3.25rem, 11vw, 9rem); }
+h2 { font-size: clamp(2.5rem, 6vw, 5rem); }
+h3 { font-size: clamp(3.5rem, 8vw, 6.5rem); }
+
+.hero p, .about-page p {
+  margin-block: 1.25rem;
+  max-width: 34rem;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  background: var(--charcoal);
+  border-radius: 2rem;
+  color: var(--cream);
+  font-weight: 700;
+  padding: .7rem 1.1rem;
+}
+
+.button:hover { background: #a61919; }
+.button:focus-visible { outline-color: var(--charcoal); }
+
+.sauce-section { padding-bottom: clamp(3rem, 8vw, 6rem); }
+.sauce-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.sauce-card { border-radius: .75rem; padding: clamp(1.25rem, 5vw, 3rem); }
+.verde { background: var(--serrano); }
+.oro { background: var(--marigold); }
+.ingredients { font-size: clamp(1.1rem, 3vw, 1.5rem); font-weight: 750; margin: .35rem 0 1.25rem; }
+.serving { border-top: 1px solid currentColor; margin-top: 1rem; padding-top: 1rem; }
+
+.home-story { background: var(--charcoal); color: var(--cream); }
+.story-inner {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: end;
+  gap: 1.5rem;
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+
+.text-link { display: inline-block; text-decoration: underline; text-underline-offset: .25em; font-weight: 750; }
+.story-inner .text-link { margin-top: 1rem; }
+.about-page { padding-block: clamp(2rem, 7vw, 6rem); }
+.about-page h1 { margin-top: 2rem; max-width: 13ch; }
+
+@media (max-width: 40rem) {
+  .sauce-grid, .story-inner { grid-template-columns: 1fr; }
+  .site-footer { align-items: flex-start; flex-direction: column; gap: .5rem; }
+  .site-footer a { margin-left: 0; }
+}
