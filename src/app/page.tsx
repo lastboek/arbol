@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteHeader from "~/components/site-header";
 
 const signupUrl = "https://arbol-foods-wtauhd.subscribepage.io/";
 
@@ -26,23 +27,14 @@ function Squiggle({ className = "" }: { className?: string }) {
 export default function Home() {
   return (
     <>
-      <header className="site-header">
-        <nav className="site-nav wrap" aria-label="Main navigation">
-          <Link href="/" className="brand-home" aria-label="Arbol Foods home">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/logo.svg" alt="Arbol" width="138" height="55" />
-          </Link>
-          <a href="#sauces">The Sauces</a>
-          <Link href="/about">About</Link>
-        </nav>
-      </header>
+      <SiteHeader />
       <main className="wrap">
         <section className="hero" aria-labelledby="hero-title">
           <div>
             <h1 className="display" id="hero-title">Good things<br />for good food.</h1>
             <Squiggle />
             <p>We make good things to put on food.</p>
-            <a className="button" href="#sauces">Meet the sauces <span aria-hidden="true">→</span></a>
+            <Link className="button" href="/sauces">Meet the sauces <span aria-hidden="true">→</span></Link>
           </div>
         </section>
 
@@ -50,13 +42,13 @@ export default function Home() {
           <h2 className="display" id="sauces-title">The hot sauces</h2>
           <div className="sauce-grid">
             {sauces.map((sauce) => (
-              <article className={`sauce-card sauce-card-${sauce.id}`} key={sauce.id}>
-                <h3>{sauce.name}</h3>
+              <Link className={`sauce-card sauce-card-${sauce.id} block group`} href={`/sauces#${sauce.id}`} key={sauce.id}>
+                <h3 className="group-hover:underline">{sauce.name} <span aria-hidden="true" className="text-[.45em] align-middle">↗</span></h3>
                 <p className="sauce-flavor">{sauce.flavor}</p>
                 <Squiggle />
                 <p>{sauce.description}</p>
                 <p className="sauce-pairing">{sauce.pairing}</p>
-              </article>
+              </Link>
             ))}
           </div>
         </section>

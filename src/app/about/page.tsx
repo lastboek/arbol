@@ -14,7 +14,7 @@ export default function About() {
       <p>I started making hot sauce for friends and family who kept asking for more. Over time, Arbol became a way to share the kinds of things I always want in my own kitchen: sauces, seasonings, pickles and vinegars that make good food even better.</p>
       <p>I make things I genuinely love to eat, and I hope you enjoy them as much as I do.</p>
       <p>Justin Boek, founder</p>
-      <Link className="button" href="/#sauces">Meet the sauces <span aria-hidden="true">→</span></Link>
+      <Link className="button" href="/sauces">Meet the sauces <span aria-hidden="true">→</span></Link>
     </main>
   );
 }
