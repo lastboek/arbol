@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import SiteHeader from "~/components/site-header";
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ const sauces = [
     name: "Verde",
     flavor: "Serrano & Lime",
     image: "/images/verde-bottle.png",
+    recipe: { id: "verde-potato-and-egg-tacos", title: "Crispy potato & egg tacos" },
     description: "Bright serranos, plenty of lime, and just the right amount of heat. Really good on eggs, excellent on tacos, and probably the reason you'll start buying hot sauce two bottles at a time.",
   },
   {
@@ -20,6 +22,7 @@ const sauces = [
     name: "Oro",
     flavor: "Passionfruit & Habanero",
     image: "/images/oro-bottle.png",
+    recipe: { id: "oro-glazed-wings", title: "Oro-glazed wings" },
     description: "Plenty of passionfruit and a generous amount of habanero. A little sweet, plenty tart, and properly hot. Especially good on fried chicken, grilled shrimp, and roasted sweet potatoes.",
   },
 ];
@@ -27,7 +30,7 @@ const sauces = [
 export default function Sauces() {
   return (
     <>
-      <SiteHeader saucesPage />
+      <SiteHeader currentPage="sauces" />
       <main className="wrap py-10 sm:py-16">
         <h1 className="display text-5xl sm:text-7xl">The hot sauces</h1>
 
@@ -51,6 +54,7 @@ export default function Sauces() {
                 <h2 className="display text-5xl sm:text-7xl" id={`${sauce.id}-title`}>{sauce.name}</h2>
                 <p className="mt-2 text-xl font-extrabold sm:text-2xl">{sauce.flavor}</p>
                 <p className="mt-4 text-lg leading-relaxed">{sauce.description}</p>
+                <Link className="text-link mt-4" href={`/recipes#${sauce.recipe.id}`}>{sauce.recipe.title} <span aria-hidden="true">→</span></Link>
               </div>
             </section>
           ))}
