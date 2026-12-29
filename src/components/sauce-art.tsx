@@ -54,7 +54,7 @@ export function SauceArt({
               : "/avis/passionfruit-habanero.svg"
           }
           alt={sauce.flavor}
-          width={sauce.id === "verde" ? 1147 : 1915}
+          width={sauce.id === "verde" ? 1147 : 1971}
           height={114}
         />
       </p>
