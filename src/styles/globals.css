@@ -1,111 +1,270 @@
-@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,900;0,1000;1,1000&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
 :root {
-  --cream: #f4e9d3;
-  --ink: #211f1b;
-  --green: #2bc633;
-  --orange: #ffa500;
-  --lavender: #a47bc1;
-  --pink: #cf5abe;
-  --display-font: "Nunito", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --cream: #f2dcc1;
+  --ink: #22211c;
+  --chili: #e41918;
+  --verde: #c5cd18;
+  --oro: #f5a51c;
+  --forest: #244e35;
+  --burgundy: #65243d;
 }
 
 body {
   background: var(--cream);
   color: var(--ink);
-  font-family: Inter, system-ui, sans-serif;
-  line-height: 1.45;
+  font-family: "DM Sans", system-ui, sans-serif;
+  line-height: 1.5;
 }
 
-.display, .sauce-card h3, .about-page h1 {
-  font-family: var(--display-font);
-  font-weight: 1000;
-  line-height: .98;
-  letter-spacing: -.035em;
+.display,
+.about-page h1 {
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-transform: none;
 }
 
-.display { font-style: italic; text-transform: uppercase; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.wrap { width: min(100% - clamp(2rem, 7vw, 7rem), 82rem); margin-inline: auto; }
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.wrap {
+  width: min(100% - clamp(2rem, 8vw, 8rem), 76rem);
+  margin-inline: auto;
+}
 
-.site-header, .site-footer { background: var(--ink); color: var(--cream); }
+.site-header,
+.site-footer {
+  background: var(--ink);
+  color: var(--cream);
+}
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 4vw, 3rem);
-  min-height: 4.25rem;
-  font-weight: 750;
+  gap: clamp(0.75rem, 4vw, 3rem);
+  padding-block: 1rem;
+  font-weight: 600;
 }
-.brand-home { margin-right: auto; }
-.brand-home img { width: clamp(5.5rem, 12vw, 9rem); height: auto; }
-.site-nav a:hover, .button:hover { text-decoration: underline; }
+.brand-home {
+  margin-right: auto;
+}
+.brand-home img {
+  width: clamp(5rem, 12vw, 8rem);
+  height: auto;
+}
+.site-nav a:hover,
+.site-nav [aria-current="page"],
+.button:hover,
+.sauce-card:hover .card-link {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
 
-.hero { padding-block: clamp(2.5rem, 5vw, 5rem); }
-.hero h1 { font-size: clamp(2.7rem, 6.7vw, 7rem); }
-.hero p, .portland p { font-size: clamp(1rem, 1.8vw, 1.35rem); margin-bottom: 1rem; }
-
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+.tagline {
+  width: min(100%, 21rem);
+  margin-inline: auto;
+  aspect-ratio: 296 / 352;
+  background: var(--ink);
+  mask: url("/avis/good-things.svg") center / contain no-repeat;
+}
+.hero p,
+.portland p {
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  margin-bottom: 1.25rem;
+  max-width: 30ch;
+}
 .squiggle {
   display: block;
-  width: clamp(5rem, 12vw, 10rem);
-  aspect-ratio: 350 / 116;
-  margin-block: .5rem;
-  background: var(--accent, var(--green));
-  mask: url("/images/squiggle.png") center / contain no-repeat;
+  width: 4rem;
+  aspect-ratio: 322 / 162;
+  margin-bottom: 1rem;
+  background: var(--chili);
+  mask: url("/avis/short-wave.svg") center / contain no-repeat;
 }
-
 
 .button {
   display: inline-flex;
   align-items: center;
-  gap: .55rem;
+  gap: 0.75rem;
   background: var(--ink);
-  border-radius: .85rem;
+  border-radius: 0.65rem;
   color: var(--cream);
-  font-weight: 750;
-  padding: .65rem 1rem;
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
 }
-
-.sauces { scroll-margin-top: 1rem; }
-.sauces h2, .portland h2 { font-size: clamp(2rem, 5vw, 4.75rem); }
+.button:focus-visible {
+  outline-color: var(--ink);
+}
+.sauces h2,
+.portland h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
 .sauce-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(.75rem, 1.5vw, 1.25rem);
+  gap: clamp(1rem, 2vw, 1.5rem);
   margin-top: 1.25rem;
 }
-.sauce-card {
+.sauce-card,
+.sauce-portrait {
   border-radius: 1rem;
-  padding: clamp(1.25rem, 3vw, 3rem);
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  padding: clamp(1.5rem, 3vw, 3rem);
 }
-.sauce-card-verde { background: var(--green); }
-.sauce-card-oro { background: var(--orange); }
-.sauce-card h3 { text-transform: uppercase; font-size: clamp(2.75rem, 6vw, 6rem); }
-.sauce-flavor { margin-top: .4rem; font-size: clamp(1.2rem, 2.6vw, 2rem); font-weight: 850; line-height: 1.15; }
-.sauce-card .squiggle { --accent: var(--cream); width: clamp(4.5rem, 10vw, 8rem); }
-.sauce-pairing { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--ink); }
+.sauce-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+}
+.sauce-card-verde {
+  background: var(--verde);
+  --detail: var(--forest);
+}
+.sauce-card-oro {
+  background: var(--oro);
+  --detail: var(--burgundy);
+}
+.ingredients {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.ingredients img {
+  width: 43%;
+  height: auto;
+}
+.sauce-card .ingredients {
+  max-width: 14rem;
+  align-self: flex-end;
+  margin-bottom: 1rem;
+}
+.sauce-name img {
+  height: clamp(3.25rem, 6vw, 5rem);
+  width: auto;
+}
+.sauce-flavor {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  font-size: clamp(1.05rem, 2vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-block: 1rem;
+}
+.sauce-flavor img {
+  width: auto;
+  height: 1em;
+}
+.sauce-flavor img:only-child {
+  width: min(100%, 17rem);
+  height: auto;
+}
+.card-link {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  color: var(--detail);
+  font-weight: 700;
+}
+.sauce-portrait {
+  display: grid;
+  align-items: center;
+  min-height: 15rem;
+}
 
-.portland { padding-block: clamp(2rem, 5vw, 4rem); }
-.portland-copy .squiggle { --accent: var(--lavender); }
-.footer-content { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.25rem; padding-block: 1rem; }
-.footer-content h2 { font-size: clamp(1.25rem, 2.5vw, 2rem); }
-.footer-content .squiggle { --accent: var(--pink); width: 4.5rem; margin: 0; }
-.footer-content p { flex: 1 1 13rem; }
-.footer-button { background: var(--cream); color: var(--ink); }
+.portland {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+.portland-copy .squiggle {
+  background: var(--forest);
+  margin-top: 1rem;
+}
+.footer-content {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  padding-block: 2rem;
+}
+.footer-content h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+.footer-content .squiggle {
+  background: var(--cream);
+  width: 3rem;
+  margin: 0;
+}
+.footer-content p {
+  flex: 1 1 15rem;
+}
+.footer-button {
+  background: var(--cream);
+  color: var(--ink);
+}
+.site-footer .button:focus-visible {
+  outline-color: var(--cream);
+}
 
-.text-link { display: inline-block; text-decoration: underline; text-underline-offset: .25em; font-weight: 750; }
-.about-page { padding-block: clamp(2rem, 7vw, 6rem); }
-.about-page h1 { font-size: clamp(3rem, 8vw, 7rem); margin-top: 2rem; max-width: 13ch; }
-.about-page p { margin-block: 1.25rem; max-width: 34rem; font-size: 1.15rem; }
+.text-link {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  font-weight: 700;
+}
+.about-page {
+  padding-block: clamp(2rem, 7vw, 6rem);
+}
+.about-page h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  max-width: 13ch;
+}
+.about-page p {
+  margin-block: 1.25rem;
+  max-width: 36rem;
+  font-size: 1.15rem;
+}
 
 @media (max-width: 42rem) {
-  .hero h1 { font-size: clamp(2.5rem, 9.5vw, 4rem); }
-  .sauce-grid { grid-template-columns: 1fr; }
+  .hero,
+  .sauce-grid {
+    grid-template-columns: 1fr;
+  }
+  .tagline {
+    width: min(78%, 17rem);
+  }
+  .hero-copy {
+    text-align: center;
+  }
+  .hero-copy .squiggle,
+  .hero-copy p {
+    margin-inline: auto;
+  }
+  .sauce-card .ingredients {
+    max-width: 10rem;
+  }
+  .site-nav {
+    gap: 0.75rem;
+    font-size: 0.875rem;
+  }
+  .brand-home img {
+    width: 4.5rem;
+  }
 }
-
-.button:focus-visible { outline-color: var(--ink); }
-.site-footer .button:focus-visible { outline-color: var(--cream); }

@@ -1,16 +1,41 @@
+import Image from "next/image";
 import Link from "next/link";
 
-export default function SiteHeader({ currentPage }: { currentPage?: "sauces" | "recipes" }) {
+export default function SiteHeader({
+  currentPage,
+}: {
+  currentPage?: "sauces" | "recipes" | "about";
+}) {
   return (
     <header className="site-header">
-      <nav className="site-nav wrap max-[400px]:gap-2 max-[400px]:text-sm" aria-label="Main navigation">
+      <nav className="site-nav wrap" aria-label="Main navigation">
         <Link href="/" className="brand-home" aria-label="Arbol Foods home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo.svg" alt="Arbol" width="138" height="55" />
+          <Image
+            src="/avis/arbol-foods.svg"
+            alt="Arbol Foods"
+            width={1228}
+            height={633}
+            priority
+          />
         </Link>
-        <Link href="/sauces" aria-current={currentPage === "sauces" ? "page" : undefined}>The Sauces</Link>
-        <Link href="/recipes" aria-current={currentPage === "recipes" ? "page" : undefined}>Recipes</Link>
-        <Link href="/about">About</Link>
+        <Link
+          href="/sauces"
+          aria-current={currentPage === "sauces" ? "page" : undefined}
+        >
+          The Sauces
+        </Link>
+        <Link
+          href="/recipes"
+          aria-current={currentPage === "recipes" ? "page" : undefined}
+        >
+          Recipes
+        </Link>
+        <Link
+          href="/about"
+          aria-current={currentPage === "about" ? "page" : undefined}
+        >
+          About
+        </Link>
       </nav>
     </header>
   );
