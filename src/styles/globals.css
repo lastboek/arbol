@@ -140,12 +140,9 @@ button:focus-visible {
   gap: clamp(1rem, 2vw, 1.5rem);
   margin-top: 1.25rem;
 }
-.sauce-card,
-.sauce-portrait {
+.sauce-card {
   border-radius: 1rem;
   padding: clamp(1.5rem, 3vw, 3rem);
-}
-.sauce-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -200,10 +197,10 @@ button:focus-visible {
   color: var(--detail);
   font-weight: 700;
 }
-.sauce-portrait {
-  display: grid;
-  align-items: center;
-  min-height: 15rem;
+.sauce-bottle {
+  width: auto;
+  height: clamp(18rem, 38vw, 28rem);
+  margin-inline: auto;
 }
 
 .portland {

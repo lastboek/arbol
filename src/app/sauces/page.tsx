@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Ingredients, SauceArt, sauces } from "~/components/sauce-art";
+import { SauceArt, sauces } from "~/components/sauce-art";
 import SiteHeader from "~/components/site-header";
 
 export const metadata: Metadata = {
@@ -25,9 +25,13 @@ export default function Sauces() {
               aria-labelledby={`${sauce.id}-title`}
               className="border-current/25 grid scroll-mt-4 items-center gap-5 border-t py-8 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-10 sm:py-12"
             >
-              <div className={`sauce-portrait sauce-card-${sauce.id}`}>
-                <Ingredients sauce={sauce} />
-              </div>
+              <Image
+                src={`/avis/${sauce.id}-bottle.svg`}
+                alt={`Arbol ${sauce.name} hot sauce bottle, 10 fl oz`}
+                className="sauce-bottle"
+                width={560}
+                height={1536}
+              />
               <div className="max-w-xl">
                 <SauceArt sauce={sauce} />
                 <p className="mt-4 text-lg leading-relaxed">
