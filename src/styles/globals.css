@@ -52,12 +52,18 @@ button:focus-visible {
 .site-nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: clamp(0.75rem, 4vw, 3rem);
   padding-block: 1rem;
   font-weight: 600;
 }
 .brand-home {
   margin-right: auto;
+}
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 .brand-home img {
   width: clamp(5rem, 12vw, 8rem);
@@ -161,11 +167,15 @@ button:focus-visible {
   height: clamp(3.25rem, 6vw, 5rem);
   width: auto;
 }
+.sauce-name,
+.sauce-flavor {
+  max-width: 100%;
+}
 .sauce-flavor {
   display: flex;
   align-items: center;
   gap: 0.25em;
-  font-size: clamp(1.05rem, 2vw, 1.6rem);
+  font-size: clamp(1rem, 2vw, 1.6rem);
   font-weight: 700;
   letter-spacing: 0.02em;
   margin-block: 1rem;
@@ -230,6 +240,9 @@ button:focus-visible {
   text-underline-offset: 0.25em;
   font-weight: 700;
 }
+article [role="group"] > button {
+  min-height: 2.75rem;
+}
 .about-page {
   padding-block: clamp(2rem, 7vw, 6rem);
 }
@@ -261,11 +274,39 @@ button:focus-visible {
   .sauce-card .ingredients {
     max-width: 10rem;
   }
+  .sauce-card {
+    padding: clamp(1rem, 5vw, 1.5rem);
+  }
+  .footer-content {
+    align-items: flex-start;
+  }
+  .footer-content p {
+    flex-basis: 100%;
+  }
+  .about-page h1 {
+    font-size: clamp(2.5rem, 10vw, 3rem);
+  }
   .site-nav {
     gap: 0.75rem;
     font-size: 0.875rem;
   }
   .brand-home img {
     width: 4.5rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .site-nav {
+    justify-content: center;
+    gap: 0.25rem 1.25rem;
+    padding-block: 0.75rem 0.25rem;
+  }
+  .brand-home {
+    flex-basis: 100%;
+    justify-content: center;
+    margin-right: 0;
+  }
+  .brand-home img {
+    width: 5.5rem;
   }
 }
