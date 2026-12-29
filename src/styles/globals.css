@@ -170,11 +170,12 @@ button:focus-visible {
   letter-spacing: 0.02em;
   margin-block: 1rem;
 }
-.sauce-flavor img {
+.sauce-flavor img[src="/avis/ampersand.svg"] {
   width: auto;
-  height: 1em;
+  height: 0.85em;
+  flex-shrink: 0;
 }
-.sauce-flavor img:only-child {
+.sauce-flavor img[src="/avis/serrano-lime.svg"] {
   width: min(100%, 17rem);
   height: auto;
 }
