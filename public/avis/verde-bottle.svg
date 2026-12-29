@@ -1,15 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="1536" viewBox="0 0 560 1536"><title>Arbol VERDE</title>
  <g id="Bottle" transform="translate(-232 0)">
-  <g id="Sauce" transform="translate(0 1541) scale(1 -1)">
-   <path fill="#9C9814" d="M394 365H630V401Q630 412 644 415C700 427 732 470 732 526V1402C732 1447 703 1476 656 1476H368C321 1476 292 1447 292 1402V526C292 470 324 427 380 415Q394 412 394 401Z"/>
+  <g id="Sauce">
+   <path fill="#9C9814" d="M292 231Q292 182 364 182H660Q732 182 732 231V1195Q732 1212 707 1216L658 1223H366L317 1216Q292 1212 292 1195Z"/>
   </g>
-  <g id="Twist-cap">
-   <path fill="#22211C" d="M374 1166Q374 1148 394 1148H630Q650 1148 650 1166V1308Q650 1320 662 1328L679 1341Q690 1350 690 1366V1460Q690 1476 674 1476H350Q334 1476 334 1460V1366Q334 1350 345 1341L362 1328Q374 1320 374 1308Z"/>
-   <g id="Grip"><rect x="389" y="1178" width="6" height="112" rx="3" fill="#494641"/><rect x="409" y="1178" width="6" height="112" rx="3" fill="#494641"/><rect x="429" y="1178" width="6" height="112" rx="3" fill="#494641"/><rect x="449" y="1178" width="6" height="112" rx="3" fill="#494641"/><rect x="469" y="1178" width="6" height="112" rx="3" fill="#494641"/><rect x="489" y="1178" width="6" height="112" rx="3" fill="#494641"/><rect x="509" y="1178" width="6" height="112" rx="3" fill="#494641"/><rect x="529" y="1178" width="6" height="112" rx="3" fill="#494641"/><rect x="549" y="1178" width="6" height="112" rx="3" fill="#494641"/><rect x="569" y="1178" width="6" height="112" rx="3" fill="#494641"/><rect x="589" y="1178" width="6" height="112" rx="3" fill="#494641"/><rect x="609" y="1178" width="6" height="112" rx="3" fill="#494641"/><rect x="629" y="1178" width="6" height="112" rx="3" fill="#494641"/></g>
-   <path fill="#494641" d="M374 1306H650V1314H374Z M334 1370H690V1378H334Z"/>
-   <rect x="350" y="1457" width="324" height="6" rx="3" fill="#494641"/>
+  <g id="Black-cap">
+   <path fill="#181816" d="M366 1215H658V1232H366Z"/>
+   <path fill="#22211C" d="M364 1230Q364 1220 375 1220H649Q660 1220 660 1230V1342Q660 1355 648 1355H376Q364 1355 364 1342Z"/>
+   <path d="M375 1231V1304M382 1231V1304M389 1231V1304M396 1231V1304M403 1231V1304M410 1231V1304M417 1231V1304M424 1231V1304M431 1231V1304M438 1231V1304M445 1231V1304M452 1231V1304M459 1231V1304M466 1231V1304M473 1231V1304M480 1231V1304M487 1231V1304M494 1231V1304M501 1231V1304M508 1231V1304M515 1231V1304M522 1231V1304M529 1231V1304M536 1231V1304M543 1231V1304M550 1231V1304M557 1231V1304M564 1231V1304M571 1231V1304M578 1231V1304M585 1231V1304M592 1231V1304M599 1231V1304M606 1231V1304M613 1231V1304M620 1231V1304M627 1231V1304M634 1231V1304M641 1231V1304M648 1231V1304" fill="none" stroke="#45433E" stroke-width="2.5" stroke-linecap="round"/>
+   <path fill="#181816" d="M364 1310H660V1316H364Z"/>
+   <path fill="#22211C" d="M465 1312L492 1260Q496 1254 503 1254H521Q528 1254 532 1260L559 1312Z"/>
+   <path fill="#47443F" d="M491 1306L505 1276H519L533 1306Z"/>
+   <path fill="#393731" d="M376 1320H648V1324H376Z"/>
   </g>
-  <g id="Wrap" transform="translate(0 -380)">
+  <g id="Wrap" transform="translate(0 -262)">
    <path id="Charcoal-stock" fill="#22211C" d="M292 610C292 577 732 577 732 610V1311C732 1344 292 1344 292 1311Z"/>
    <g id="Approved-panel" transform="translate(292 644) scale(0.7857142857142857)"><rect id="product-color-field" width="560" height="710" fill="#C5CD18" y="45" /><g id="header" transform="translate(0.0000 -0.0000) scale(0.5600000 0.5600000) translate(-0.0 -0.0)"><path id="header-header-wave" fill="#22211C" d="M0 0 H1000 V220 C849 238 776 390 550 390 C380 390 302 331 170 349 C86 360 39 351 0 301 Z" /></g><g id="footer" transform="translate(0.0000 600.0000) scale(0.5600000 0.5600000) translate(-0.0 -0.0)"><path id="footer-footer-wave" fill="#22211C" d="M0 225 C139 88 274 90 442 123 C620 158 748 118 860 52 C914 20 958 0 1000 0 V300 H0 Z" /></g><g id="masterbrand" transform="translate(135.0000 12.2969) scale(0.2361564 0.2361564) translate(-122.0 -279.0)"><g id="masterbrand-arbol-wordmark" fill-rule="evenodd">
   <path id="masterbrand-letter-A" fill="#E41918" d="M 267,294 C 286,292 312,289 329,290 Q 343,290 349,316 L 439,651 Q 443,665 427,670 L 380,685 Q 367,688 362,674 L 338,601 Q 336,595 328,597 L 258,609 Q 250,610 248,619 L 225,693 Q 222,707 207,707 L 151,705 Q 128,704 135,683 L 246,316 Q 252,297 267,294 Z M 300,425 L 328,533 L 267,540 Z" />
