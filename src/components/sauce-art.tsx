@@ -47,20 +47,16 @@ export function SauceArt({
         />
       </Heading>
       <p className="sauce-flavor">
-        {sauce.id === "verde" ? (
-          <Image
-            src="/avis/serrano-lime.svg"
-            alt={sauce.flavor}
-            width={1147}
-            height={114}
-          />
-        ) : (
-          <>
-            Passionfruit{" "}
-            <Image src="/avis/ampersand.svg" alt="&" width={253} height={284} />{" "}
-            Habanero
-          </>
-        )}
+        <Image
+          src={
+            sauce.id === "verde"
+              ? "/avis/serrano-lime.svg"
+              : "/avis/passionfruit-habanero.svg"
+          }
+          alt={sauce.flavor}
+          width={sauce.id === "verde" ? 1147 : 1915}
+          height={114}
+        />
       </p>
     </>
   );

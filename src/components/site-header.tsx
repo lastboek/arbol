@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+export const signupUrl = "https://arbol-foods-wtauhd.subscribepage.io/";
+
 export default function SiteHeader({
   currentPage,
 }: {
@@ -36,6 +38,9 @@ export default function SiteHeader({
         >
           About
         </Link>
+        <a className="nav-signup" href={signupUrl}>
+          Keep me posted
+        </a>
       </nav>
     </header>
   );

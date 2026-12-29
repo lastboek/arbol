@@ -69,6 +69,16 @@ button:focus-visible {
   width: clamp(5rem, 12vw, 8rem);
   height: auto;
 }
+.nav-signup {
+  background: var(--cream);
+  color: var(--ink);
+  padding-inline: 1rem;
+  border-radius: 0.65rem;
+  white-space: nowrap;
+}
+.nav-signup:focus-visible {
+  outline-color: var(--cream);
+}
 .site-nav a:hover,
 .site-nav [aria-current="page"],
 .button:hover,
@@ -86,7 +96,6 @@ button:focus-visible {
 }
 .tagline {
   width: min(100%, 21rem);
-  margin-inline: auto;
   aspect-ratio: 296 / 352;
   background: var(--ink);
   mask: url("/avis/good-things.svg") center / contain no-repeat;
@@ -122,6 +131,8 @@ button:focus-visible {
 .sauces h2,
 .portland h2 {
   font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: -0.01em;
+  word-spacing: 0.06em;
 }
 .sauce-grid {
   display: grid;
@@ -172,22 +183,16 @@ button:focus-visible {
   max-width: 100%;
 }
 .sauce-flavor {
-  display: flex;
-  align-items: center;
-  gap: 0.25em;
-  font-size: clamp(1rem, 2vw, 1.6rem);
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  width: 100%;
   margin-block: 1rem;
 }
-.sauce-flavor img[src="/avis/ampersand.svg"] {
-  width: auto;
-  height: 0.85em;
-  flex-shrink: 0;
+.sauce-flavor img {
+  width: 100%;
+  max-width: 28.4rem;
+  height: auto;
 }
 .sauce-flavor img[src="/avis/serrano-lime.svg"] {
-  width: min(100%, 17rem);
-  height: auto;
+  max-width: 17rem;
 }
 .card-link {
   margin-top: auto;
@@ -202,7 +207,18 @@ button:focus-visible {
 }
 
 .portland {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
   padding-block: clamp(3rem, 6vw, 5rem);
+}
+.portland-art {
+  display: grid;
+  place-items: center;
+  background: var(--forest);
+  border-radius: 1rem;
+  padding: clamp(2rem, 5vw, 5rem);
+  min-height: 12rem;
 }
 .portland-copy .squiggle {
   background: var(--forest);
@@ -258,18 +274,12 @@ article [role="group"] > button {
 
 @media (max-width: 42rem) {
   .hero,
+  .portland,
   .sauce-grid {
     grid-template-columns: 1fr;
   }
   .tagline {
     width: min(78%, 17rem);
-  }
-  .hero-copy {
-    text-align: center;
-  }
-  .hero-copy .squiggle,
-  .hero-copy p {
-    margin-inline: auto;
   }
   .sauce-card .ingredients {
     max-width: 10rem;
@@ -295,16 +305,25 @@ article [role="group"] > button {
   }
 }
 
-@media (max-width: 23rem) {
+@media (max-width: 34rem) {
   .site-nav {
-    justify-content: center;
-    gap: 0.25rem 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.25rem 0.5rem;
     padding-block: 0.75rem 0.25rem;
   }
-  .brand-home {
-    flex-basis: 100%;
+  .site-nav a {
     justify-content: center;
-    margin-right: 0;
+  }
+  .brand-home {
+    grid-column: 1 / 2;
+    grid-row: 1;
+    justify-self: start;
+  }
+  .nav-signup {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    justify-self: end;
   }
   .brand-home img {
     width: 5.5rem;
