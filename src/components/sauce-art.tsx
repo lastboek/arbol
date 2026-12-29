@@ -8,7 +8,7 @@ export const sauces = [
     ingredients: ["serrano", "lime"],
     intro:
       "Bright serranos, plenty of lime, and just the right amount of heat.",
-    pairing: "Try it on eggs, tacos, or grilled chicken.",
+    summary: "Bright, tangy, everyday heat.",
     description:
       "Really good on eggs, excellent on tacos, and probably the reason you'll start buying hot sauce two bottles at a time.",
     recipe: {
@@ -22,7 +22,7 @@ export const sauces = [
     flavor: "Passionfruit & Habanero",
     ingredients: ["passionfruit", "habanero"],
     intro: "Plenty of passionfruit and a generous amount of habanero.",
-    pairing: "Properly hot. Spoon it over roasted sweet potatoes.",
+    summary: "Sweet, tart, properly hot.",
     description:
       "A little sweet, plenty tart, and properly hot. Especially good on fried chicken, grilled shrimp, and roasted sweet potatoes.",
     recipe: { id: "oro-glazed-wings", title: "Oro-glazed wings" },

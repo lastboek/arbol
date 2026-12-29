@@ -9,10 +9,22 @@ export default function Home() {
       <SiteHeader />
       <main className="wrap">
         <section className="hero" aria-labelledby="hero-title">
-          <div>
+          <div className="hero-mark">
             <h1 className="tagline" id="hero-title">
               <span className="sr-only">Good things for good food.</span>
             </h1>
+          </div>
+          <div className="hero-bottles" aria-hidden="true">
+            {sauces.map((sauce) => (
+              <Image
+                key={sauce.id}
+                src={`/avis/${sauce.id}-bottle.svg`}
+                width={560}
+                height={1536}
+                alt=""
+                priority
+              />
+            ))}
           </div>
           <div className="hero-copy">
             <span className="squiggle" aria-hidden="true" />
@@ -39,15 +51,17 @@ export default function Home() {
               >
                 <Ingredients sauce={sauce} />
                 <SauceArt sauce={sauce} heading="h3" />
-                <p>
-                  {sauce.intro} {sauce.pairing}
-                </p>
+                <p>{sauce.summary}</p>
                 <span className="card-link">
                   Meet {sauce.name} <span aria-hidden="true">→</span>
                 </span>
               </Link>
             ))}
           </div>
+          <p className="batch-note">
+            We’ll email you when the next batch is ready and tell you where to find it.{" "}
+            <a className="text-link" href={signupUrl}>Keep me posted</a>
+          </p>
         </section>
 
         <section className="portland" aria-labelledby="portland-title">

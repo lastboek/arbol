@@ -78,14 +78,14 @@ export default function Recipes() {
 
   return (
     <>
-      <nav className="mt-5 flex flex-wrap gap-x-6 gap-y-2" aria-label="Jump to recipe">
+      <nav className="mt-6 flex flex-wrap gap-x-8 gap-y-4" aria-label="Jump to recipe">
         {recipes.map((recipe) => (
           <a key={recipe.id} className="text-link" href={`#${recipe.id}`}>{recipe.title}</a>
         ))}
       </nav>
 
       {recipes.map((recipe) => (
-        <article key={recipe.id} id={recipe.id} aria-labelledby={`${recipe.id}-title`} className="mt-10 scroll-mt-6 border-t border-current/25 pt-8 sm:mt-14">
+        <article key={recipe.id} id={recipe.id} aria-labelledby={`${recipe.id}-title`} className="mt-10 scroll-mt-6 border-t section-rule pt-8 sm:mt-14">
           <Link className="text-link" href={`/sauces#${recipe.sauce.toLowerCase()}`}>With {recipe.sauce}</Link>
           <h2 id={`${recipe.id}-title`} className="display mt-3 text-3xl sm:text-5xl">{recipe.title}</h2>
           <p className="mt-4 max-w-2xl text-lg">{recipe.intro}</p>

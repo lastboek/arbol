@@ -14,16 +14,16 @@ export default function Sauces() {
   return (
     <>
       <SiteHeader currentPage="sauces" />
-      <main className="wrap py-10 sm:py-16">
+      <main className="wrap py-7 sm:py-10">
         <h1 className="display text-5xl sm:text-7xl">The hot sauces</h1>
 
-        <div className="mt-8 sm:mt-12">
+        <div className="mt-5 sm:mt-8">
           {sauces.map((sauce) => (
             <section
               key={sauce.id}
               id={sauce.id}
               aria-labelledby={`${sauce.id}-title`}
-              className="border-current/25 grid scroll-mt-4 items-center gap-5 border-t py-8 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-10 sm:py-12"
+              className="sauce-detail grid scroll-mt-4 items-center gap-3 border-t py-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-8 sm:py-8"
             >
               <Image
                 src={`/avis/${sauce.id}-bottle.svg`}
@@ -34,6 +34,7 @@ export default function Sauces() {
               />
               <div className="max-w-xl">
                 <SauceArt sauce={sauce} />
+                <p className="text-sm font-medium">10 fl oz (296 mL)</p>
                 <p className="mt-4 text-lg leading-relaxed">
                   {sauce.intro} {sauce.description}
                 </p>
@@ -49,7 +50,7 @@ export default function Sauces() {
         </div>
 
         <section
-          className="border-current/25 border-t py-8 sm:py-12"
+          className="section-rule border-t py-8 sm:py-12"
           aria-labelledby="in-the-works"
         >
           <h2 className="display text-3xl" id="in-the-works">
@@ -104,7 +105,7 @@ export default function Sauces() {
         </section>
 
         <section
-          className="border-current/25 border-t pt-8 sm:pt-12"
+          className="section-rule border-t pt-8 sm:pt-12"
           aria-labelledby="sauces-signup"
         >
           <h2 className="display text-3xl" id="sauces-signup">
